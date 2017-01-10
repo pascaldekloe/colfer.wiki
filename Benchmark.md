@@ -17,8 +17,10 @@ The tests were executed on a MacBook Pro (Retina, 15-inch, Mid 2014).
 #### C
 
 ```
-BENCH Colfer 20000000 marshals avg 14ns
-BENCH Colfer 20000000 umarshals avg 57ns
+BENCH Colfer 10000000 marshals avg 15ns
+BENCH Colfer 10000000 umarshals avg 56ns
+BENCH FlatBuffers 10000000 marshals avg 402ns
+BENCH FlatBuffers 10000000 unmarshals avg 8ns
 ```
 
 
