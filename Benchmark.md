@@ -9,44 +9,54 @@ var testData = []*Colfer{
 }
 ```
 
+
 ### Numbers
 
-The tests were executed on a MacBook Pro (Retina, 15-inch, Mid 2014).
+The following tests were executed on a Intel i5-2520M (from Q1 2011) with OpenBSD 6.0.
 
 
 #### C
 
 ```
-BENCH Colfer 10000000 marshals avg 15ns
-BENCH Colfer 10000000 umarshals avg 56ns
-BENCH FlatBuffers 10000000 marshals avg 402ns
-BENCH FlatBuffers 10000000 unmarshals avg 8ns
+BENCH Colfer 10000000 marshals avg 35ns
+BENCH Colfer 10000000 umarshals avg 112ns
+BENCH FlatBuffers 10000000 marshals avg 1091ns
+BENCH FlatBuffers 10000000 unmarshals avg 215ns
 ```
 
 
 #### Go
 
 ```
-BenchmarkMarshal/colfer-8       20000000                65.9 ns/op            48 B/op          1 allocs/op
-BenchmarkMarshal/protobuf-8     20000000                81.4 ns/op            52 B/op          1 allocs/op
-BenchmarkMarshal/flatbuf-8       2000000               701 ns/op             472 B/op         12 allocs/op
-BenchmarkUnmarshal/colfer-8     20000000                94.3 ns/op            84 B/op          2 allocs/op
-BenchmarkUnmarshal/protobuf-8           10000000               128 ns/op              84 B/op          2 allocs/op
-BenchmarkUnmarshal/flatbuf-8            10000000               152 ns/op              84 B/op          2 allocs/op
-BenchmarkMarshalReuse/colfer-8          50000000                36.7 ns/op             0 B/op          0 allocs/op
-BenchmarkMarshalReuse/protobuf-8        30000000                48.4 ns/op             0 B/op          0 allocs/op
-BenchmarkMarshalReuse/flatbuf-8          5000000               294 ns/op               0 B/op          0 allocs/op
-BenchmarkUnmarshalReuse/colfer-8        20000000                62.7 ns/op            20 B/op          1 allocs/op
-BenchmarkUnmarshalReuse/protobuf-8      20000000                92.5 ns/op            20 B/op          1 allocs/op
-BenchmarkUnmarshalReuse/flatbuf-8       10000000               119 ns/op              20 B/op          1 allocs/op
+BenchmarkMarshal/colfer-2       30000000               134 ns/op              48 B/op          1 allocs/op
+BenchmarkMarshal/protobuf-2     30000000               153 ns/op              52 B/op          1 allocs/op
+BenchmarkMarshal/flatbuf-2       3000000              1360 ns/op             472 B/op         12 allocs/op
+BenchmarkUnmarshal/colfer-2     20000000               224 ns/op              84 B/op          2 allocs/op
+BenchmarkUnmarshal/protobuf-2           20000000               235 ns/op              84 B/op
+  2 allocs/op
+BenchmarkUnmarshal/flatbuf-2            20000000               296 ns/op              84 B/op
+  2 allocs/op
+BenchmarkMarshalReuse/colfer-2          100000000               55.2 ns/op             0 B/op
+  0 allocs/op
+BenchmarkMarshalReuse/protobuf-2        100000000               75.8 ns/op             0 B/op
+  0 allocs/op
+BenchmarkMarshalReuse/flatbuf-2         10000000               450 ns/op               0 B/op
+  0 allocs/op
+BenchmarkUnmarshalReuse/colfer-2        50000000               132 ns/op              20 B/op
+  1 allocs/op
+BenchmarkUnmarshalReuse/protobuf-2      20000000               178 ns/op              20 B/op
+  1 allocs/op
+BenchmarkUnmarshalReuse/flatbuf-2       20000000               184 ns/op              20 B/op
+  1 allocs/op
 ```
+
 
 #### Java
 
 ```
-20M marshals avg 63ns
-20M marshals with buffer reuse avg 37ns
-20M unmarshals avg 65ns
+20M marshals avg 79ns
+20M marshals with buffer reuse avg 53ns
+20M unmarshals avg 86ns
 ```
 
 
