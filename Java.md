@@ -26,7 +26,7 @@ Sets the default upper limit for the number of elements in a list. The expressio
 Makes all generated classes extend a super class. Use slash as a package separator. Java only.
 
 #### sourceTarget
-Use a specific destination base directory. The default is `"${project.build.directory}/generated-sources/colfer`.
+Use a specific destination base directory. The default is `${project.build.directory}/generated-sources/colfer`.
 
 
 ### Complex configuration example
