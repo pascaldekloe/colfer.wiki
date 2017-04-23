@@ -11,7 +11,8 @@ lists.
 
 Data is represented in a big-endian manner. The format relies on *varints* also
 known as a
-[variable-length quantity](https://en.wikipedia.org/wiki/Variable-length_quantity).
+[variable-length quantity](https://en.wikipedia.org/wiki/Variable-length_quantity)
+or unsigned big-endian base 128 (*UBEB128*).
 Bits reserved for future use (*RFU*) must be set to 0.
 
 
