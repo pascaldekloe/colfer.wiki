@@ -1,8 +1,12 @@
 ## Format Specification
 
-Data structures consist of zero or more field *value definitions* followed by a
-termination byte `0x7f`. Only those fields with a value other than the *zero
+A data structure consists of zero or more field *value definitions* followed by
+a termination byte `0x7f`. Only those fields with a value other than the *zero
 value* may be serialized. Fields appear in order as stated by the schema.
+
+```ebnf
+struct :≡ def* 127
+```
 
 The zero value for booleans is `false`, integers: `0`, floating points: `0.0`,
 timestamps: `1970-01-01T00:00:00.000000000Z`, text & binary: the empty
@@ -21,6 +25,13 @@ Bits reserved for future use (*RFU*) must be set to 0.
 Each definition starts with an 8-bit header. The 7 least significant bits
 identify the field by its (0-based position) index in the schema. The most
 significant bit is used as a *flag*.
+
+```ebnf
+def :≡ header data
+header :≡ key o̅r̅ flagged-key
+key :≡ 0 – 126
+flagged-key :≡ 128 – 254
+```
 
 Boolean occurrences set the value to `true`. The flag is RFU.
 
