@@ -34,7 +34,7 @@ libprotoc 3.5.1
 
 #### Go
 
-Ran with a snapshot of gogo protobuf from 13 February, 20128.
+Ran with a snapshot of gogo protobuf from 13 February, 2018.
 ```
 name                        time/op
 Marshal/colfer-12           75.6ns ± 0%
