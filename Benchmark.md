@@ -12,42 +12,84 @@ var testData = []*Colfer{
 
 ### Results
 
-The following tests were executed on `Linux 4.4.0-72-generic` with `clang version 3.8.0-2ubuntu4 (tags/RELEASE_380/final)`, `go version go1.8.1 linux/amd64`, `java version "1.8.0_131"`, `libprotoc 3.2.0` and `flatc version 1.6.0 (Apr 22 2017)`.
+The following tests were executed a Mac Pro (late 2013) running High Sierra.
 
 #### C
 
 ```
-BENCH Colfer 10000000 marshals avg 21ns
-BENCH Colfer 10000000 umarshals avg 67ns
-BENCH FlatBuffers 10000000 marshals avg 475ns
-BENCH FlatBuffers 10000000 unmarshals avg 14ns
+Run on (12 X 3500 MHz CPU s)
+2018-02-13 13:42:36
+----------------------------------------------------------------
+Benchmark                         Time           CPU Iterations
+----------------------------------------------------------------
+BM_marshal_colfer                18 ns         18 ns   39285013
+BM_unmarshal_colfer              72 ns         72 ns    9677598
+BM_marshal_flatbuffers          135 ns        135 ns    5159198
+BM_unmarshal_flatbuffers         15 ns         15 ns   45967652
+
+flatc version 1.7.1 (Oct 27 2017)
+libprotoc 3.5.1
 ```
 
 
 #### Go
 
+Ran with a snapshot of gogo protobuf from 13 February, 20128.
 ```
-BenchmarkMarshal/colfer 	50000000	       128 ns/op	      48 B/op       1 allocs/op
-BenchmarkMarshal/protobuf         	30000000	       146 ns/op	      52 B/op	       1 allocs/op
-BenchmarkMarshal/flatbuf          	 3000000	      1272 ns/op	     472 B/op	      12 allocs/op
-BenchmarkUnmarshal/colfer         	30000000	       152 ns/op	      84 B/op	       2 allocs/op
-BenchmarkUnmarshal/protobuf       	20000000	       214 ns/op	      84 B/op	       2 allocs/op
-BenchmarkUnmarshal/flatbuf        	20000000	       247 ns/op	      84 B/op	       2 allocs/op
-BenchmarkMarshalReuse/colfer      	100000000	        56.2 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMarshalReuse/protobuf    	100000000	        71.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMarshalReuse/flatbuf     	10000000	       422 ns/op	       0 B/op	       0 allocs/op
-BenchmarkUnmarshalReuse/colfer    	50000000	       106 ns/op	      20 B/op	       1 allocs/op
-BenchmarkUnmarshalReuse/protobuf  	30000000	       157 ns/op	      20 B/op	       1 allocs/op
-BenchmarkUnmarshalReuse/flatbuf   	20000000	       203 ns/op	      20 B/op	       1 allocs/op
+name                        time/op
+Marshal/colfer-12           75.6ns ± 0%
+Marshal/protobuf-12         84.5ns ± 0%
+Marshal/flatbuf-12           754ns ± 1%
+Unmarshal/colfer-12         96.9ns ± 0%
+Unmarshal/protobuf-12        129ns ± 0%
+Unmarshal/flatbuf-12         156ns ± 0%
+MarshalReuse/colfer-12      45.7ns ± 0%
+MarshalReuse/protobuf-12    51.3ns ± 0%
+MarshalReuse/flatbuf-12      325ns ± 0%
+UnmarshalReuse/colfer-12    57.3ns ± 0%
+UnmarshalReuse/protobuf-12  84.8ns ± 0%
+UnmarshalReuse/flatbuf-12    121ns ± 0%
+
+name                        alloc/op
+Marshal/colfer-12            48.0B ± 0%
+Marshal/protobuf-12          52.0B ± 0%
+Marshal/flatbuf-12            472B ± 0%
+Unmarshal/colfer-12          84.0B ± 0%
+Unmarshal/protobuf-12        84.0B ± 0%
+Unmarshal/flatbuf-12         84.0B ± 0%
+MarshalReuse/colfer-12       0.00B     
+MarshalReuse/protobuf-12     0.00B     
+MarshalReuse/flatbuf-12      0.00B     
+UnmarshalReuse/colfer-12     20.0B ± 0%
+UnmarshalReuse/protobuf-12   20.0B ± 0%
+UnmarshalReuse/flatbuf-12    20.0B ± 0%
+
+name                        allocs/op
+Marshal/colfer-12             1.00 ± 0%
+Marshal/protobuf-12           1.00 ± 0%
+Marshal/flatbuf-12            12.0 ± 0%
+Unmarshal/colfer-12           2.00 ± 0%
+Unmarshal/protobuf-12         2.00 ± 0%
+Unmarshal/flatbuf-12          2.00 ± 0%
+MarshalReuse/colfer-12        0.00     
+MarshalReuse/protobuf-12      0.00     
+MarshalReuse/flatbuf-12       0.00     
+UnmarshalReuse/colfer-12      1.00 ± 0%
+UnmarshalReuse/protobuf-12    1.00 ± 0%
+UnmarshalReuse/flatbuf-12     1.00 ± 0%
+
+go version go1.10rc2 darwin/amd64
+libprotoc 3.5.1
+flatc version 1.7.1 (Oct 27 2017)
 ```
 
 
 #### Java
 
 ```
-20M marshals avg 86ns
-20M marshals with buffer reuse avg 50ns
-20M unmarshals avg 105ns
+20M marshals avg 62ns
+20M marshals with buffer reuse avg 34ns
+20M unmarshals avg 67ns
 ```
 
 
