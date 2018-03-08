@@ -93,6 +93,18 @@ flatc version 1.7.1 (Oct 27 2017)
 ```
 
 
+#### JavaScript
+
+```
+marshal Colfer x 197,269 ops/sec ±1.02% (84 runs sampled)
+unmarshal Colfer x 354,110 ops/sec ±0.26% (89 runs sampled)
+marshal JSON x 220,158 ops/sec ±0.40% (93 runs sampled)
+unmarshal JSON x 207,980 ops/sec ±0.69% (91 runs sampled)
+node --version
+v8.9.4
+```
+
+
 ## Others
 
 * @alecthomas's Go serialization benchmarks [GitHub](https://github.com/alecthomas/go_serialization_benchmarks)
