@@ -18,36 +18,36 @@ The following tests were executed a Mac Pro (late 2013) running High Sierra.
 
 ```
 Run on (12 X 3500 MHz CPU s)
-2018-02-13 13:42:36
+2018-06-28 14:38:44
 ----------------------------------------------------------------
 Benchmark                         Time           CPU Iterations
 ----------------------------------------------------------------
-BM_marshal_colfer                18 ns         18 ns   39285013
-BM_unmarshal_colfer              72 ns         72 ns    9677598
-BM_marshal_flatbuffers          135 ns        135 ns    5159198
-BM_unmarshal_flatbuffers         15 ns         15 ns   45967652
+BM_marshal_colfer                18 ns         18 ns   39216785
+BM_unmarshal_colfer              69 ns         69 ns    9952795
+BM_marshal_flatbuffers          125 ns        125 ns    5594003
+BM_unmarshal_flatbuffers         15 ns         15 ns   45673720
 
-flatc version 1.7.1 (Oct 27 2017)
-libprotoc 3.5.1
+flatc version 1.9.0 (Jun 27 2018 13:41:06)
+libprotoc 3.6.0
 ```
 
 
 #### Go
 
-Ran with a snapshot of gogo protobuf from 13 February, 2018.
+Ran with [gogo Protocol Buffers](https://github.com/gogo/protobuf) version 1.0.
 ```
 name                        time/op
-Marshal/colfer-12           75.6ns ± 0%
-Marshal/protobuf-12         84.5ns ± 0%
-Marshal/flatbuf-12           754ns ± 1%
-Unmarshal/colfer-12         96.9ns ± 0%
-Unmarshal/protobuf-12        129ns ± 0%
-Unmarshal/flatbuf-12         156ns ± 0%
-MarshalReuse/colfer-12      45.7ns ± 0%
-MarshalReuse/protobuf-12    51.3ns ± 0%
-MarshalReuse/flatbuf-12      325ns ± 0%
-UnmarshalReuse/colfer-12    57.3ns ± 0%
-UnmarshalReuse/protobuf-12  84.8ns ± 0%
+Marshal/colfer-12           73.2ns ± 0%
+Marshal/protobuf-12         87.4ns ± 0%
+Marshal/flatbuf-12           766ns ± 1%
+Unmarshal/colfer-12          103ns ± 0%
+Unmarshal/protobuf-12        125ns ± 0%
+Unmarshal/flatbuf-12         161ns ± 0%
+MarshalReuse/colfer-12      43.4ns ± 0%
+MarshalReuse/protobuf-12    53.3ns ± 1%
+MarshalReuse/flatbuf-12      328ns ± 0%
+UnmarshalReuse/colfer-12    59.7ns ± 0%
+UnmarshalReuse/protobuf-12  82.7ns ± 0%
 UnmarshalReuse/flatbuf-12    121ns ± 0%
 
 name                        alloc/op
@@ -78,9 +78,9 @@ UnmarshalReuse/colfer-12      1.00 ± 0%
 UnmarshalReuse/protobuf-12    1.00 ± 0%
 UnmarshalReuse/flatbuf-12     1.00 ± 0%
 
-go version go1.10rc2 darwin/amd64
-libprotoc 3.5.1
-flatc version 1.7.1 (Oct 27 2017)
+go version go1.11beta1 darwin/amd64
+libprotoc 3.6.0
+flatc version 1.9.0 (Jun 27 2018 13:41:06)
 ```
 
 
@@ -96,12 +96,12 @@ flatc version 1.7.1 (Oct 27 2017)
 #### JavaScript
 
 ```
-marshal Colfer x 197,269 ops/sec ±1.02% (84 runs sampled)
-unmarshal Colfer x 354,110 ops/sec ±0.26% (89 runs sampled)
-marshal JSON x 220,158 ops/sec ±0.40% (93 runs sampled)
-unmarshal JSON x 207,980 ops/sec ±0.69% (91 runs sampled)
+marshal Colfer x 239,597 ops/sec ±0.68% (91 runs sampled)
+unmarshal Colfer x 169,785 ops/sec ±0.15% (91 runs sampled)
+marshal JSON x 214,498 ops/sec ±0.47% (87 runs sampled)
+unmarshal JSON x 191,703 ops/sec ±0.15% (91 runs sampled)
 node --version
-v8.9.4
+v10.5.0
 ```
 
 
