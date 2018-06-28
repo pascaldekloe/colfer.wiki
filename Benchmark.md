@@ -18,17 +18,21 @@ The following tests were executed a Mac Pro (late 2013) running High Sierra.
 
 ```
 Run on (12 X 3500 MHz CPU s)
-2018-06-28 14:38:44
+2018-06-28 18:07:22
 ----------------------------------------------------------------
 Benchmark                         Time           CPU Iterations
 ----------------------------------------------------------------
-BM_marshal_colfer                18 ns         18 ns   39216785
-BM_unmarshal_colfer              69 ns         69 ns    9952795
-BM_marshal_flatbuffers          125 ns        125 ns    5594003
-BM_unmarshal_flatbuffers         15 ns         15 ns   45673720
+BM_marshal_colfer                18 ns         18 ns   39264079
+BM_unmarshal_colfer              69 ns         69 ns    9939370
+BM_marshal_protobuf              67 ns         67 ns   10310038
+BM_unmarshal_protobuf           103 ns        103 ns    6751022
+BM_marshal_flatbuffers          126 ns        126 ns    5511160
+BM_unmarshal_flatbuffers         14 ns         14 ns   50360075
 
 flatc version 1.9.0 (Jun 27 2018 13:41:06)
 libprotoc 3.6.0
+Apple LLVM version 9.1.0 (clang-902.0.39.2)
+Target: x86_64-apple-darwin17.6.0
 ```
 
 
