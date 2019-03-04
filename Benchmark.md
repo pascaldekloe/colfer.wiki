@@ -92,8 +92,9 @@ flatc version 1.9.0 (Jun 27 2018 13:41:06)
 
 ```
 20M marshals avg 62ns
-20M marshals with buffer reuse avg 34ns
-20M unmarshals avg 67ns
+20M marshals with buffer reuse avg 36ns
+20M unmarshals avg 55ns
+java version "11.0.2" 2019-01-15 LTS
 ```
 
 
