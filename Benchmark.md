@@ -87,6 +87,13 @@ libprotoc 3.6.0
 flatc version 1.9.0 (Jun 27 2018 13:41:06)
 ```
 
+Colfer version 2 [preview](https://github.com/pascaldekloe/colfer/tree/v2/go/bench/poc):
+
+```
+BenchmarkMarshalTo-12    	100000000	        18.0 ns/op
+BenchmarkUnmarshal-12    	30000000	        42.0 ns/op
+```
+
 
 #### Java
 
@@ -96,7 +103,6 @@ flatc version 1.9.0 (Jun 27 2018 13:41:06)
 20M unmarshals avg 55ns
 java version "11.0.2" 2019-01-15 LTS
 ```
-
 
 #### JavaScript
 
