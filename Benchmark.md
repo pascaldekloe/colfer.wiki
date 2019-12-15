@@ -120,3 +120,4 @@ v10.5.0
 
 * @alecthomas's Go serialization benchmarks [GitHub](https://github.com/alecthomas/go_serialization_benchmarks)
 * @eishay's JVM serializers [GitHub wiki](https://github.com/eishay/jvm-serializers/wiki)
+* @smallnest's Golang Serializer Benchmark Comparison [GitHub](https://github.com/smallnest/gosercomp)
