@@ -12,79 +12,55 @@ var testData = []*Colfer{
 
 ### Results
 
-The following tests were executed a Mac Pro (late 2013) running High Sierra.
+The following results come from an Apple M1 [iMac].
 
 #### C
 
 ```
-Run on (12 X 3500 MHz CPU s)
-2018-06-28 18:07:22
-----------------------------------------------------------------
-Benchmark                         Time           CPU Iterations
-----------------------------------------------------------------
-BM_marshal_colfer                18 ns         18 ns   39264079
-BM_unmarshal_colfer              69 ns         69 ns    9939370
-BM_marshal_protobuf              67 ns         67 ns   10310038
-BM_unmarshal_protobuf           103 ns        103 ns    6751022
-BM_marshal_flatbuffers          126 ns        126 ns    5511160
-BM_unmarshal_flatbuffers         14 ns         14 ns   50360075
+-------------------------------------------------------------------
+Benchmark                         Time             CPU   Iterations
+-------------------------------------------------------------------
+BM_marshal_colfer              8.63 ns         8.63 ns     65234612
+BM_unmarshal_colfer            18.4 ns         18.4 ns     39696267
+BM_marshal_protobuf            28.8 ns         28.8 ns     24311042
+BM_unmarshal_protobuf          56.2 ns         56.2 ns     12553127
+BM_marshal_flatbuffers         57.7 ns         57.7 ns     11933378
+BM_unmarshal_flatbuffers       6.56 ns         6.56 ns    107169650
 
-flatc version 1.9.0 (Jun 27 2018 13:41:06)
-libprotoc 3.6.0
-Apple LLVM version 9.1.0 (clang-902.0.39.2)
-Target: x86_64-apple-darwin17.6.0
+flatc version 23.3.3
+libprotoc 3.21.12
+Apple clang version 14.0.0 (clang-1400.0.29.202)
+Target: arm64-apple-darwin22.3.0
+Thread model: posix
 ```
 
 
 #### Go
 
-Ran with [gogo Protocol Buffers](https://github.com/gogo/protobuf) version 1.0.
+Ran with github.com/gogo/protobuf version 1.3.2, and github.com/google/flatbuffers version 23.3.3.
+
 ```
-name                        time/op
-Marshal/colfer-12           73.2ns ± 0%
-Marshal/protobuf-12         87.4ns ± 0%
-Marshal/flatbuf-12           766ns ± 1%
-Unmarshal/colfer-12          103ns ± 0%
-Unmarshal/protobuf-12        125ns ± 0%
-Unmarshal/flatbuf-12         161ns ± 0%
-MarshalReuse/colfer-12      43.4ns ± 0%
-MarshalReuse/protobuf-12    53.3ns ± 1%
-MarshalReuse/flatbuf-12      328ns ± 0%
-UnmarshalReuse/colfer-12    59.7ns ± 0%
-UnmarshalReuse/protobuf-12  82.7ns ± 0%
-UnmarshalReuse/flatbuf-12    121ns ± 0%
+goos: darwin
+goarch: arm64
+pkg: github.com/pascaldekloe/colfer/go/bench
+BenchmarkMarshal/colfer-8   	33934717	        35.08 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMarshal/protobuf-8 	34227038	        34.89 ns/op	      52 B/op	       1 allocs/op
+BenchmarkMarshal/flatbuf-8  	 3670617	       325.6 ns/op	     472 B/op	      12 allocs/op
+BenchmarkUnmarshal/colfer-8 	26597144	        44.85 ns/op	      82 B/op	       2 allocs/op
+BenchmarkUnmarshal/protobuf-8         	19887867	        60.01 ns/op	      82 B/op	       2 allocs/op
+BenchmarkUnmarshal/flatbuf-8          	18122496	        66.11 ns/op	      82 B/op	       2 allocs/op
+BenchmarkMarshalReuse/colfer-8        	56420584	        20.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMarshalReuse/protobuf-8      	48963435	        24.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMarshalReuse/flatbuf-8       	11152372	       107.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnmarshalReuse/colfer-8      	47870032	        24.80 ns/op	      18 B/op	       1 allocs/op
+BenchmarkUnmarshalReuse/protobuf-8    	29596926	        40.33 ns/op	      18 B/op	       1 allocs/op
+BenchmarkUnmarshalReuse/flatbuf-8     	25561395	        46.85 ns/op	      18 B/op	       1 allocs/op
+PASS
+ok  	github.com/pascaldekloe/colfer/go/bench	16.053s
 
-name                        alloc/op
-Marshal/colfer-12            48.0B ± 0%
-Marshal/protobuf-12          52.0B ± 0%
-Marshal/flatbuf-12            472B ± 0%
-Unmarshal/colfer-12          84.0B ± 0%
-Unmarshal/protobuf-12        84.0B ± 0%
-Unmarshal/flatbuf-12         84.0B ± 0%
-MarshalReuse/colfer-12       0.00B     
-MarshalReuse/protobuf-12     0.00B     
-MarshalReuse/flatbuf-12      0.00B     
-UnmarshalReuse/colfer-12     20.0B ± 0%
-UnmarshalReuse/protobuf-12   20.0B ± 0%
-UnmarshalReuse/flatbuf-12    20.0B ± 0%
-
-name                        allocs/op
-Marshal/colfer-12             1.00 ± 0%
-Marshal/protobuf-12           1.00 ± 0%
-Marshal/flatbuf-12            12.0 ± 0%
-Unmarshal/colfer-12           2.00 ± 0%
-Unmarshal/protobuf-12         2.00 ± 0%
-Unmarshal/flatbuf-12          2.00 ± 0%
-MarshalReuse/colfer-12        0.00     
-MarshalReuse/protobuf-12      0.00     
-MarshalReuse/flatbuf-12       0.00     
-UnmarshalReuse/colfer-12      1.00 ± 0%
-UnmarshalReuse/protobuf-12    1.00 ± 0%
-UnmarshalReuse/flatbuf-12     1.00 ± 0%
-
-go version go1.11beta1 darwin/amd64
-libprotoc 3.6.0
-flatc version 1.9.0 (Jun 27 2018 13:41:06)
+go version go1.20.2 darwin/arm64
+libprotoc 3.21.12
+flatc version 23.3.3
 ```
 
 Colfer version 2 [preview](https://github.com/pascaldekloe/colfer/tree/v2/go/bench/poc):
@@ -98,21 +74,24 @@ BenchmarkUnmarshal-12    	30000000	        42.0 ns/op
 #### Java
 
 ```
-20M marshals avg 62ns
-20M marshals with buffer reuse avg 36ns
-20M unmarshals avg 55ns
-java version "11.0.2" 2019-01-15 LTS
+20M marshals avg 23ns
+20M marshals with buffer reuse avg 17ns
+20M unmarshals avg 26ns
+
+java version "20" 2023-03-21
+Java(TM) SE Runtime Environment (build 20+36-2344)
+Java HotSpot(TM) 64-Bit Server VM (build 20+36-2344, mixed mode, sharing)
 ```
 
 #### JavaScript
 
 ```
-marshal Colfer x 239,597 ops/sec ±0.68% (91 runs sampled)
-unmarshal Colfer x 169,785 ops/sec ±0.15% (91 runs sampled)
-marshal JSON x 214,498 ops/sec ±0.47% (87 runs sampled)
-unmarshal JSON x 191,703 ops/sec ±0.15% (91 runs sampled)
-node --version
-v10.5.0
+marshal Colfer x 855,501 ops/sec ±0.15% (96 runs sampled)
+unmarshal Colfer x 427,574 ops/sec ±0.13% (100 runs sampled)
+marshal JSON x 551,876 ops/sec ±0.24% (96 runs sampled)
+unmarshal JSON x 458,536 ops/sec ±0.21% (95 runs sampled)
+
+Node version: v19.8.1
 ```
 
 
