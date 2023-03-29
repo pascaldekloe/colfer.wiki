@@ -66,8 +66,11 @@ flatc version 23.3.3
 Colfer version 2 [preview](https://github.com/pascaldekloe/colfer/tree/v2/go/bench/poc):
 
 ```
-BenchmarkMarshalTo-12    	100000000	        18.0 ns/op
-BenchmarkUnmarshal-12    	30000000	        42.0 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/pascaldekloe/colfer/go/bench/poc
+BenchmarkMarshalTo-8   	167716837	         7.161 ns/op
+BenchmarkUnmarshal-8   	55857469	        20.70 ns/op
 ```
 
 
