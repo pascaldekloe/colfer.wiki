@@ -20,17 +20,36 @@ The following results come from an Apple M1 [iMac].
 -------------------------------------------------------------------
 Benchmark                         Time             CPU   Iterations
 -------------------------------------------------------------------
-BM_marshal_colfer              8.63 ns         8.63 ns     65234612
-BM_unmarshal_colfer            18.4 ns         18.4 ns     39696267
-BM_marshal_protobuf            28.8 ns         28.8 ns     24311042
-BM_unmarshal_protobuf          56.2 ns         56.2 ns     12553127
-BM_marshal_flatbuffers         57.7 ns         57.7 ns     11933378
-BM_unmarshal_flatbuffers       6.56 ns         6.56 ns    107169650
+BM_marshal_colfer              9.19 ns         9.19 ns     76055542
+BM_unmarshal_colfer            18.0 ns         18.0 ns     39832929
+BM_marshal_protobuf            22.9 ns         22.9 ns     30565417
+BM_unmarshal_protobuf          40.8 ns         40.8 ns     17051087
+BM_marshal_flatbuffers         62.4 ns         62.4 ns     11215612
+BM_unmarshal_flatbuffers       6.69 ns         6.69 ns    104713608
 
-flatc version 23.3.3
-libprotoc 3.21.12
-Apple clang version 14.0.0 (clang-1400.0.29.202)
-Target: arm64-apple-darwin22.3.0
+flatc version 23.5.26
+libprotoc 24.4
+Apple clang version 15.0.0 (clang-1500.0.40.1)
+Target: arm64-apple-darwin22.6.0
+Thread model: posix
+```
+
+Colfer version 2 [preview](https://github.com/pascaldekloe/colfer/tree/v2/go/bench/poc):
+```
+-------------------------------------------------------------------
+Benchmark                         Time             CPU   Iterations
+-------------------------------------------------------------------
+BM_marshal_colfer              5.63 ns         5.63 ns    123863114
+BM_unmarshal_colfer            13.3 ns         13.3 ns     54924361
+BM_marshal_protobuf            22.9 ns         22.9 ns     30643424
+BM_unmarshal_protobuf          40.6 ns         40.6 ns     17170288
+BM_marshal_flatbuffers         62.3 ns         62.3 ns     11615751
+BM_unmarshal_flatbuffers       6.66 ns         6.66 ns    105008926
+
+flatc version 23.5.26
+libprotoc 24.4
+Apple clang version 15.0.0 (clang-1500.0.40.1)
+Target: arm64-apple-darwin22.6.0
 Thread model: posix
 ```
 
@@ -69,8 +88,8 @@ Colfer version 2 [preview](https://github.com/pascaldekloe/colfer/tree/v2/go/ben
 goos: darwin
 goarch: arm64
 pkg: github.com/pascaldekloe/colfer/go/bench/poc
-BenchmarkMarshalTo-8   	167716837	         7.161 ns/op
-BenchmarkUnmarshal-8   	55857469	        20.70 ns/op
+BenchmarkMarshalTo-8   	183998360	         6.201 ns/op
+BenchmarkUnmarshal-8   	57666315	        18.74 ns/op
 ```
 
 
